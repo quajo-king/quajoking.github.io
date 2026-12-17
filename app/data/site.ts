@@ -12,6 +12,6 @@ export const site = {
   facebook: 'https://www.facebook.com/fb.quajoking/',
   instagram: 'https://www.instagram.com/quajoking',
   location: 'Accra, Ghana',
-  socialImage: '/images/social/og-image.svg',
+  socialImage: '/images/social/og-image.webp',
   portrait: '/images/kingsley.png'
 }

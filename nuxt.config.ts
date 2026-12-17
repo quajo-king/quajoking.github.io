@@ -22,7 +22,13 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'en' },
       meta: [
         { name: 'theme-color', content: '#f7f8f5', media: '(prefers-color-scheme: light)' },
-        { name: 'theme-color', content: '#070b1a', media: '(prefers-color-scheme: dark)' }
+        { name: 'theme-color', content: '#070b1a', media: '(prefers-color-scheme: dark)' },
+        { name: 'author', content: 'Kingsley Osei Opoku' },
+      ],
+      link: [
+        { rel: 'icon', href: '/favicon.png', sizes: '192x192' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'shortcut icon', href: '/favicon.png', sizes: '192x192' },
       ]
     }
   },
