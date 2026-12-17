@@ -1,46 +1,30 @@
 {
-  "name": "portfolio",
-  "version": "0.0.1",
-  "private": true,
+  "name": "kingsley-softviewghana-com",
   "type": "module",
+  "private": true,
   "scripts": {
-    "dev": "vite",
-    "build": "run-p type-check \"build-only {@}\" --",
-    "preview": "npm run build-only && wrangler dev",
-    "build-only": "vite build",
-    "type-check": "vue-tsc --build",
-    "lint": "run-s lint:*",
-    "lint:oxlint": "oxlint . --fix",
-    "lint:eslint": "eslint . --fix --cache",
-    "format": "oxfmt src/",
-    "deploy": "npm run build-only && wrangler deploy"
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "typecheck": "nuxi typecheck",
+    "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.3.0",
-    "tailwindcss": "^4.3.0",
-    "vue": "^3.5.32"
+    "@lucide/vue": "^1.85.0",
+    "@nuxtjs/seo": "^6.1.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "approve": "^0.0.12",
+    "nuxt": "^4.7.0",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   },
   "devDependencies": {
-    "@tsconfig/node24": "^24.0.4",
-    "@types/node": "^24.12.2",
-    "@vitejs/plugin-vue": "^6.0.6",
-    "@vue/eslint-config-typescript": "^14.7.0",
-    "@vue/tsconfig": "^0.9.1",
-    "eslint": "^10.2.1",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-oxlint": "~1.60.0",
-    "eslint-plugin-vue": "~10.8.0",
-    "jiti": "^2.6.1",
-    "npm-run-all2": "^8.0.4",
-    "oxfmt": "^0.45.0",
-    "oxlint": "~1.60.0",
-    "typescript": "~6.0.0",
-    "vite": "^8.0.8",
-    "vite-plugin-vue-devtools": "^8.1.1",
-    "vue-tsc": "^3.2.6",
-    "wrangler": "^4.90.1"
-  },
-  "engines": {
-    "node": "^20.19.0 || >=22.12.0"
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.3.14"
   }
 }

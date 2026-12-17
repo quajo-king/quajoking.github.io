@@ -1,83 +1,92 @@
 # Kingsley Osei Opoku Portfolio
 
-Personal portfolio website for Kingsley Osei Opoku (quajoletscode), built to showcase experience, projects, and contact channels for recruiters, clients, and collaborators.
+A static, accessible personal portfolio for Kingsley Osei Opoku, Software Engineer and Systems Builder.
 
-Live profile highlights:
-- Full-stack Engineer and SaaS Architect
-- Backend Developer at SuperWeb Technologies (GhanaWeb)
-- Lead Software Engineer at Beesofthive Limited
-- Founder at Softview Ghana
+## Technology
 
-## What This Site Includes
-
-- Clean, modern, responsive portfolio design
-- Hero section with personal brand and tech focus
-- Professional experience timeline
-- Featured project cards with live links where available
-- Open-source project section linked to GitHub
-- Contact section with:
-  - Email
-  - Call + WhatsApp number
-  - WhatsApp-only number
-  - LinkedIn
-  - GitHub
-
-## Tech Stack
-
-- Vue 3
+- Nuxt 4 and Vue 3
 - TypeScript
-- Vite
 - Tailwind CSS v4
-- Vue Router
+- `@nuxtjs/seo`
+- Static Site Generation
+- Lucide package available for interface icons
 
-## Project Structure
+## Prerequisites
 
-- src/App.vue: Main portfolio layout and UI sections
-- src/data/content.ts: Skills, experience, and project data
-- src/types/index.ts: Shared TypeScript interfaces
+- Node.js 20 or newer
+- npm
 
-## Getting Started
+## Local development
 
-1. Install dependencies
-  npm install
+```powershell
+npm install
+npm run dev
+```
 
-2. Start development server
-  npm run dev
+Open `http://localhost:3000`.
 
-3. Build for production
-  npm run build
+## Project structure
 
-4. Run linting
-  npm run lint
+```text
+app/
+  assets/css/       Global design tokens and Tailwind entry
+  components/       Shared layout, UI and project components
+  data/             Central site, project, repository and experience content
+  layouts/          Default application layout
+  pages/            Public routes and project dynamic route
+  types/            Shared TypeScript models
+  utils/            Content lookup helpers
+public/             Static images and robots configuration
+```
 
-## Customizing Content
+## Content management
 
-To update portfolio content:
+Site details are in `app/data/site.ts`. Project records are in `app/data/projects.ts`; experience records are in `app/data/experience.ts`; repository cards are in `app/data/repositories.ts`.
 
-- Edit experience, skills, and projects in src/data/content.ts
-- Edit layout, sections, and styling in src/App.vue
-- Update interface models in src/types/index.ts when adding new fields
+### Add or publish a project
 
-## Contact Information Used On Site
+1. Add a unique `slug` and typed project record.
+2. Set `visibility: 'published'` only after public disclosure is approved.
+3. Add any overview, problem, contribution, challenge and outcome sections with verified information.
+4. Add an explicit prerender route in `nuxt.config.ts` if the project must be generated statically.
+5. Do not publish private, confidential or unreleased work.
 
-- Email: oseikin7@gmail.com
-- Phone (Call/WhatsApp): +233 54 928 9243
-- WhatsApp: +233 54 309 3942
-- LinkedIn: https://www.linkedin.com/in/kingsley-osei-opoku-972b5a220
-- GitHub: https://github.com/quajo-king
-- Brand handle: @quajoletscode
+Use `draft` or `private` until disclosure is approved. Utilities and prerender routes only expose published records.
 
-## Deployment Notes
+## Images
 
-This project is a static frontend app and can be deployed on:
+Place project images or social assets in `public/images`. Missing project images use a consistent technical fallback. Use descriptive filenames and alternative text. Keep images optimized and dimensioned.
 
-- Vercel
-- Netlify
-- Cloudflare Pages
-- GitHub Pages
+## SEO
 
-Build output is generated in the dist folder.
+Global metadata is configured in `nuxt.config.ts` and `app/data/site.ts`. Individual pages set titles, descriptions and canonical URLs. Project case studies add relevant structured data. Public routes are indexed through the generated sitemap and robots configuration.
 
-## License
+## Static generation
 
-Personal portfolio project. Reuse is allowed for inspiration; please customize identity content before publishing.
+```powershell
+npm run generate
+```
+
+Generated static output is written by Nuxt under `.output/public`. Public routes and published project routes are explicitly prerendered.
+
+## Build validation
+
+```powershell
+npm run typecheck
+npm run generate
+npm run build
+npm run preview
+```
+
+Use the generated output for production and responsive testing rather than relying only on development mode.
+
+## Cloudflare Pages
+
+In Cloudflare Pages:
+
+- Framework preset: Nuxt
+- Build command: `npm run generate`
+- Build output directory: `.output/public`
+- Node.js: 20 or newer
+
+Configure the custom domain and ensure direct navigation and refresh support the generated route files.
