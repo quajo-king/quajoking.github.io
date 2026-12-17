@@ -20,7 +20,7 @@
       Skip to content
     </a>
     <nav class="container-wide flex h-20 items-center justify-between" aria-label="Primary navigation">
-      <NuxtLink to="/" class="hidden items-center gap-3 text-[12px] font-semibold tracking-[.11em] xl:flex"
+      <NuxtLink to="/" class="items-center gap-3 text-[12px] font-semibold tracking-[.11em] flex"
         aria-label="Kingsley Osei Opoku, home">
         <span class="size-2 rounded-full bg-accent" aria-hidden="true"></span>
         KINGSLEY OSEI OPOKU

@@ -17,7 +17,7 @@ export const experiences: Experience[] = [
     visibility: 'published'
   },
   {
-    organization: 'Super Technologies Limited',
+    organization: 'SuperWeb Technologies Limited',
     title: 'Backend Developer',
     startDate: 'October 2025',
     current: true,

@@ -2,7 +2,7 @@
 
 @font-face {
   font-family: "Geist";
-  src: url("~/assets/fonts/Geist.ttf") format("truetype");
+  src: url("/assets/fonts/Geist.ttf") format("truetype");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -42,36 +42,9 @@
   --font-geist-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) {
-    color-scheme: dark;
+@custom-variant dark (&:where(.dark, .dark *));
 
-    --color-background: #070b1a;
-    --color-background-elevated: #0d1325;
-    --color-surface: #111a2e;
-    --color-surface-hover: #18243a;
-    --color-surface-muted: #0a1020;
-    --color-border: #202b40;
-    --color-border-strong: #34425a;
-
-    --color-text-primary: #f1f3f5;
-    --color-text-secondary: #a0a8b3;
-    --color-text-muted: #8490a5;
-    --color-text-inverse: #06120b;
-
-    --color-accent: #13c879;
-    --color-accent-hover: #42dc94;
-    --color-accent-muted: #0b2b1d;
-    --color-accent-border: #176844;
-
-    --color-success: #28d98b;
-    --color-warning: #e9b86a;
-    --color-danger: #e47b7b;
-    --color-info: #80b7e8;
-  }
-}
-
-:root.dark {
+.dark {
   color-scheme: dark;
 
   --color-background: #070b1a;
@@ -225,6 +198,7 @@
 }
 
 @media (min-width: 768px) {
+
   .container-wide,
   .container-main {
     width: min(100% - 4rem, 76rem);
@@ -236,6 +210,7 @@
 }
 
 @media (max-width: 420px) {
+
   .container-wide,
   .container-main {
     width: min(100% - 2rem, 76rem);
@@ -247,6 +222,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
