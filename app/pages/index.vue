@@ -55,7 +55,13 @@
         url: site.url,
         jobTitle: 'Software Engineer',
         address: { '@type': 'PostalAddress', addressLocality: 'Accra', addressCountry: 'GH' },
-        sameAs: [site.github, site.linkedin, site.facebook, site.instagram]
+        sameAs: [site.github, site.linkedin, site.facebook, site.instagram],
+        image: {
+          '@type': 'ImageObject',
+          url: `${site.url}/images/kingsley.png`,
+          width: 450,
+          height: 450
+        }
       })
     }]
   })
